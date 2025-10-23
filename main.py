@@ -638,6 +638,9 @@ class PGNDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
 
+        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as temp_board_file:
+            self.temp_board_path = temp_board_file.name
+
         fileName = self.parent().fileName
         self.setWindowTitle(os.path.basename(fileName))
         self.palette = app.palette()
@@ -1863,7 +1866,7 @@ class AboutDialog(QDialog):
         text = """
 <h1>EZDraw</h1>
 <p>EZDraw est une application développée par Pierre FOULQUIÉ</p>
-<p><a href="https://github.com/PapaPiotr/EZDraw">https://github.com/PapaPiotr/EZDraw</a></p>
+<p><a href="https://github.com/pierrefoulquie/EZDraw">https://github.com/pierrefoulquie/EZDraw</a></p>
 <p>Version : 1.0.0</p>
 <p>Licence : GPL v3</p>
 
